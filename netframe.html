@@ -118,7 +118,7 @@
       <p class="sub reveal d3">A production-grade homelab &nbsp;·&nbsp; Greater Cleveland, OH</p>
     </header>
 
-    <p class="lede reveal d4">A seven-node Proxmox cluster I design, operate, and document as if it were a small production environment. Real workloads behind a segmented network, run with production discipline: config-as-code where it counts, monitoring with alerting, disaster-recovery-tested backups, and versioned runbooks.</p>
+    <p class="lede reveal d4">A seven-node Proxmox cluster I design, operate, and document as if it were a small production environment. Real workloads behind a segmented network, run with production discipline: config-as-code where it counts, monitoring with alerting, scheduled and freshness-verified backups with restore testing still pending, and versioned runbooks.</p>
 
     <hr class="rule reveal d5" />
 
@@ -138,9 +138,9 @@
       </div>
       <div class="case">
         <div class="beat"><div class="k">Problem</div><p class="body">A single ISP link was a single point of failure for a cluster running DNS, Kubernetes, monitoring, and backups. If the line dropped, everything went dark.</p></div>
-        <div class="beat"><div class="k">Design</div><p class="body">I added a hardwired 5G cellular backup as a second WAN on the OPNsense firewall, with health-based gateway monitoring for automatic failover in under ten seconds and no manual intervention.</p></div>
+        <div class="beat"><div class="k">Design</div><p class="body">I added a hardwired 5G cellular backup as a second WAN on the OPNsense firewall, with health-based gateway monitoring, and documented it in git. I have not yet proven automatic failover with a controlled test that pulls the primary line.</p></div>
         <div class="beat"><div class="k">The catch</div><p class="body">Before touching production, I verified the live firewall configuration through its API and found a leftover subnet alias that would have silently collided with the backup link. I confirmed it was unused through ARP and DHCP checks, then chose the low-risk fix. Measuring twice is what separates a clean change from an outage.</p></div>
-        <div class="beat"><div class="k">Result</div><p class="body">Automatic sub-ten-second failover, upload throughput at near parity with the primary line, zero manual steps, documented as a runbook in git. The next iteration removes the router itself as a single point of failure with a CARP high-availability pair.</p></div>
+        <div class="beat"><div class="k">Result</div><p class="body">A second WAN is in place with upload throughput at near parity with the primary line, documented as a runbook in git. I have not yet proven automatic failover with a controlled pull-primary test. The next iteration removes the router itself as a single point of failure with a CARP high-availability pair.</p></div>
       </div>
     </section>
 
@@ -190,7 +190,7 @@
         <h2>What it proves</h2>
       </div>
       <div class="skills">
-        <span>High Availability</span><span>Multi-WAN Failover</span><span>OPNsense</span><span>Proxmox</span><span>Kubernetes / RKE2</span><span>ZFS</span><span>VLAN Segmentation</span><span>Observability</span><span>Config-as-Code</span><span>Disaster Recovery</span>
+        <span>High Availability</span><span>Dual WAN</span><span>OPNsense</span><span>Proxmox</span><span>Kubernetes / RKE2</span><span>ZFS</span><span>VLAN Segmentation</span><span>Observability</span><span>Config-as-Code</span><span>Disaster Recovery</span>
       </div>
     </section>
 
