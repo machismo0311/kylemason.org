@@ -1,0 +1,93 @@
+% Kyle Mason resume. Build: pdflatex Kyle-Mason-Resume.tex
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[top=0.25in,bottom=0.22in,left=0.5in,right=0.5in]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+
+\definecolor{navy}{rgb}{0.10196,0.10196,0.18039}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setstretch{0.90}
+\setlist[itemize]{leftmargin=1.05em,itemsep=0.02em,topsep=0.05em,parsep=0pt,partopsep=0pt}
+
+\titleformat{\section}
+  {\normalsize\bfseries\color{navy}}
+  {}{0pt}{}
+  [\vspace{-0.62em}{\color{navy}\rule{\textwidth}{0.8pt}}\vspace{0.08em}]
+\titlespacing*{\section}{0pt}{0.38em}{0.12em}
+
+\newcommand{\jobhead}[3]{%
+  \par\noindent\textbf{#1}\hfill #2\par
+  \noindent\textit{#3}\par
+}
+
+\begin{document}\raggedright\color{navy!90!black}
+
+{\fontsize{20}{22}\selectfont\bfseries Kyle Mason\par}
+\vspace{0.15em}
+{\fontsize{11}{13}\selectfont Network \& Infrastructure Engineering\par}
+\vspace{0.12em}
+{\fontsize{10}{12}\selectfont
+Greater Cleveland, OH $\cdot$ \href{mailto:kyle@kylemason.org}{kyle@kylemason.org} $\cdot$ 740-818-8180\par
+\href{https://kylemason.org}{kylemason.org} $\cdot$ \href{https://github.com/machismo0311}{github.com/machismo0311} $\cdot$ \href{https://www.linkedin.com/in/kyle-m-468592bb/}{linkedin.com/in/kyle-m-468592bb}\par
+}
+
+\section*{Summary}
+Professional helicopter pilot, flight instructor, and flight-safety (FOQA) officer - and a U.S.\ Marine Corps infantry veteran - transitioning into network and infrastructure engineering, bringing eight years of fleet-scale telemetry analysis, anomaly detection, root-cause tracing, procedure standardization, and personnel training to infrastructure engineering with the same checklist-driven, zero-defect discipline. CCNA in progress. Builder and operator of NETFRAME, a 7-node compute platform (below), and contributor to Prometheus node\_exporter.
+
+\section*{Technical Skills}
+\begin{itemize}
+\item \textbf{Networking:} VLAN segmentation, L2/L3 routing \& switching (Juniper EX / JunOS), OPNsense firewalling, DNS/DHCP HA, 10~GbE, network-as-code (containerlab, FRR/OSPF)
+\item \textbf{Infrastructure \& Virtualization:} Proxmox VE clustering, RKE2 Kubernetes (Cilium, MetalLB), ZFS, Proxmox Backup Server, SLURM (multi-tenant GPU scheduling)
+\item \textbf{Automation, IaC \& Platforms:} Ansible, Bash, Python, Git, GitHub Actions CI/CD; Linux (Debian/Proxmox), Docker/Apptainer, systemd, self-hosted LLM inference (Ollama)
+\item \textbf{Observability \& Security:} Prometheus, Grafana, Loki, Wazuh SIEM, firewall/VLAN hardening, Headscale VPN, step-ca (internal PKI/TLS)
+\end{itemize}
+
+\section*{Projects}
+\textbf{NETFRAME - Research \& Education Compute Cluster} $\cdot$ \textit{self-directed} $\cdot$ \href{https://github.com/machismo0311/Home-Lab}{github.com/machismo0311/Home-Lab}\\
+7-node Proxmox cluster - \textasciitilde 140 cores, 3 GPUs / 96 GB VRAM, \textasciitilde 95 TB ZFS - designed, built, and operated end-to-end.
+\begin{itemize}
+\item Engineered a \textbf{7-VLAN segmented network} on a Juniper EX3400 core + OPNsense firewall, with \textbf{HA DNS/DHCP failover} and a 10~GbE fabric to compute/storage nodes.
+\item Built a \textbf{multi-tenant GPU environment} (SLURM + NVIDIA MPS + Apptainer) sharing one GPU across a researcher's production workload and \textasciitilde 15 students/semester - hard per-job VRAM caps, container isolation, and priority preemption.
+\item Stood up \textbf{RKE2 Kubernetes} (3-node HA control plane, Cilium, MetalLB, private TLS registry), self-hosted \textbf{Headscale} VPN, \textbf{Wazuh SIEM}, Grafana to Discord alerting, \textbf{scheduled backups} (PBS, 7d+4w, freshness-verified, restore testing pending), and CI/CD across repos.
+\end{itemize}
+
+\textbf{Self-testing virtual network (netlab)} $\cdot$ \href{https://github.com/machismo0311/Home-Lab/tree/main/netlab}{Home-Lab/netlab}\\
+Built a \textbf{containerlab} FRR/OSPF topology that GitHub Actions \textbf{deploys and validates on every push} - asserting real end-to-end reachability and control-plane state. Diagram-as-code regenerates the network diagram from a source-of-truth inventory (CI fails on drift).
+
+\vspace{0.15em}
+\textbf{netframe-monitor} $\cdot$ \href{https://github.com/machismo0311/netframe-monitor}{github.com/machismo0311/netframe-monitor}\\
+Read-only cluster health monitor - SSH diagnostics + local-LLM interpretation + a web report on a systemd timer.
+
+\section*{Open Source Contributions}
+\textbf{Prometheus node\_exporter} $\cdot$ \href{https://github.com/prometheus/node\_exporter/pull/3784}{PR \#3784} $\cdot$ open, under review\\
+Fixed a Linux collector bug where duplicate kernel slab-cache names produced duplicate Prometheus label sets and failed the whole metrics scrape; added an index label per exporter convention, four regression tests, and updated end-to-end fixtures.
+
+\section*{Professional Experience}
+\jobhead{Metro Aviation, Inc.}{Nationwide, U.S.\ $\cdot$ 2018 - Feb 2026}{Check Airman $\cdot$ EC-135/145 Instructor Pilot $\cdot$ Senior FOQA Officer}
+\begin{itemize}
+\item \textbf{Flight-data telemetry analysis (FOQA):} owned analysis and security of fleet-scale flight-data telemetry; detected anomalies and exceedances, traced findings to root cause, and drove corrective actions through a non-punitive (blameless) safety program improving training and procedures.
+\item \textbf{Training \& standardization:} conducted and evaluated pilot training and checkrides under a Part 135 program; ensured FAA compliance and standardized procedures; developed the training program; onboarded and mentored new-hire pilots and instructors.
+\end{itemize}
+
+\jobhead{United States Marine Corps}{Camp Lejeune, NC $\cdot$ 2003 - 2007}{Infantry Squad Leader}
+\begin{itemize}
+\item Led a 12-Marine squad - training, discipline, and safety in austere environments worldwide, including two combat deployments to Iraq.
+\item Operated effectively under pressure in diverse, resource-constrained conditions, with full accountability for the squad and mission.
+\end{itemize}
+
+\section*{Education \& Certifications}
+M.S., Information Systems - Cleveland State University \hfill \textit{planned}\\
+B.S., Aerospace Science - Embry-Riddle Aeronautical University \hfill \textit{2019}\\
+CCNA (Cisco) - in progress $\cdot$ FAA Commercial Helicopter Pilot - Instrument Rated; CFI/CFII
+
+\end{document}
